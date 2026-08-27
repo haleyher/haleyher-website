@@ -1,6 +1,6 @@
 # haleyher.github.io — the mixtape site
 
-A personal site shaped like a cassette mixtape. Plain HTML/CSS/JS, no build step,
+pls build A personal site shaped like a cassette mixtape. Plain HTML/CSS/JS, no build step,
 no dependencies — deploys straight to GitHub Pages.
 
 | Route            | File                     | What it is                                    |
