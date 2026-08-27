@@ -6,7 +6,8 @@
    refresh token — which is a secret. GitHub Pages is static and public, so the
    fetch happens here at build time and only the resulting JSON is published.
 
-   Needs three env vars (repo → Settings → Secrets and variables → Actions):
+   Reads a local .env for hand runs; in CI these come from repo secrets
+   (Settings → Secrets and variables → Actions):
      SPOTIFY_CLIENT_ID
      SPOTIFY_CLIENT_SECRET
      SPOTIFY_REFRESH_TOKEN   ← run `node scripts/spotify-auth.mjs` once to mint
@@ -14,7 +15,9 @@
    Usage:  node scripts/fetch-spotify.mjs
    ========================================================================== */
 
-import { config, getJSON, writeData, skip } from "./lib.mjs";
+import { config, getJSON, writeData, skip, loadEnv } from "./lib.mjs";
+
+await loadEnv(); // reads a local .env if present; real env vars take priority
 
 const ID = process.env.SPOTIFY_CLIENT_ID;
 const SECRET = process.env.SPOTIFY_CLIENT_SECRET;

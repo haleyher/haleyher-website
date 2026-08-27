@@ -16,7 +16,9 @@
    Usage:  node scripts/fetch-shelf.mjs
    ========================================================================== */
 
-import { config, getText, writeData, rssItems, tag, stripHTML, clip, stars } from "./lib.mjs";
+import { config, getText, writeData, rssItems, tag, stripHTML, clip, stars, loadEnv } from "./lib.mjs";
+
+await loadEnv();
 
 const cfg = await config();
 const gr = cfg.goodreads || {};

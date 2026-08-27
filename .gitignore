@@ -1,0 +1,11 @@
+# Secrets — never commit. This repo is public AND every file in it is served
+# by GitHub Pages, so anything committed here is world-readable.
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# in case you ever add tooling
+node_modules/

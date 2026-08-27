@@ -60,13 +60,43 @@ Top tracks are per-user, so this needs a refresh token. One-time setup:
 1. <https://developer.spotify.com/dashboard> → **Create app**.
    Add the redirect URI exactly: `http://127.0.0.1:8888/callback`
    (Spotify rejects `localhost` — it must be the loopback IP.)
-2. Mint the refresh token locally:
+2. Put the id and secret in a local `.env`:
    ```sh
-   SPOTIFY_CLIENT_ID=xxx SPOTIFY_CLIENT_SECRET=yyy node scripts/spotify-auth.mjs
+   cp .env.example .env      # then fill in the two values
    ```
-   Open the printed URL, approve, and copy the token it prints back.
-3. Repo → Settings → Secrets and variables → Actions → add three secrets:
+   `.env` is gitignored. **Never commit it** — this repo is public and Pages
+   serves every file in it.
+3. Mint the refresh token — this opens a browser so you can approve it as
+   yourself; nobody else can do this step for you:
+   ```sh
+   node scripts/spotify-auth.mjs
+   ```
+   Open the printed URL, approve, then paste the token it prints back into
+   `.env` as `SPOTIFY_REFRESH_TOKEN`. `node scripts/fetch-spotify.mjs` now works
+   locally.
+
+   The script picks its mode from `SPOTIFY_REDIRECT_URI`:
+
+   | Redirect URI | What happens |
+   | --- | --- |
+   | `http://127.0.0.1:8888/callback` *(default)* | starts a local listener, catches the redirect itself — no copy-paste |
+   | `https://haleyher.github.io/haleyher-website/callback.html` | `callback.html` shows you the code, you paste it back at the prompt |
+
+   Both are equally valid; loopback is fewer steps. Whichever you pick, it has
+   to be saved on the Spotify app *exactly* — the script prints the string in a
+   banner so you can compare it against the dashboard.
+
+   **If you get `redirect_uri: Not matching configuration`,** the URI isn't saved
+   on the app that `.env` points at. Two causes: (a) you edited a *different*
+   app — check the Client ID on the dashboard matches the one in the banner; or
+   (b) Spotify's dashboard needs you to click the small **Add** button before
+   **Save**, otherwise the field is silently dropped. Reload the settings page
+   and confirm the URI shows as a saved row, not text in an empty input.
+4. For the *scheduled* refresh to work on GitHub, the same three values also go
+   in Repo → Settings → Secrets and variables → Actions:
    `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`.
+   The Action never reads `.env` — real environment variables take priority, so
+   the two can't conflict.
 
 The refresh token doesn't expire — you only do this once. Until it's set, the
 job skips cleanly and the panel shows `[song title]` placeholders.

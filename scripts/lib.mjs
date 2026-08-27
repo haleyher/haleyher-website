@@ -6,6 +6,29 @@ import { dirname, join } from "node:path";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+/**
+ * Load key=value pairs from a local .env into process.env.
+ * Real environment variables always win, so GitHub Actions secrets are never
+ * shadowed by a stale local file. Missing .env is fine — that's the CI case.
+ */
+export async function loadEnv() {
+  let raw;
+  try {
+    raw = await readFile(join(ROOT, ".env"), "utf8");
+  } catch {
+    return false;
+  }
+  for (const line of raw.split("\n")) {
+    const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (!m || line.trim().startsWith("#")) continue;
+    let v = m[2].trim();
+    // strip matching surrounding quotes, if any
+    if (/^(".*"|'.*')$/s.test(v)) v = v.slice(1, -1);
+    if (process.env[m[1]] === undefined) process.env[m[1]] = v;
+  }
+  return true;
+}
+
 export async function config() {
   try {
     return JSON.parse(await readFile(join(ROOT, "site.config.json"), "utf8"));

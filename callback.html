@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spotify callback — haley hernandez</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .cb { max-width: 640px; margin: 0 auto; padding: 48px 30px; }
+  .cb h1 { font: 700 38px/1 Caveat, cursive; color: var(--hot); margin: 4px 0 6px; transform: rotate(-.5deg); }
+  .cb__label { font: 400 10px var(--mono); letter-spacing: .28em; text-transform: uppercase; color: var(--plum); }
+  .cb__code { width: 100%; font: 400 11px/1.6 var(--mono); color: var(--ink); background: var(--panel);
+              border: 1px dashed var(--dash); padding: 12px 14px; margin-top: 14px; word-break: break-all;
+              resize: vertical; min-height: 92px; }
+  .cb__btn { margin-top: 12px; background: var(--hot); color: #fff; font: 700 11px var(--mono);
+             letter-spacing: .2em; padding: 10px 22px; border: 0; border-radius: 2px;
+             box-shadow: 0 4px 0 var(--plum); cursor: pointer; }
+  .cb__btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--plum); }
+  .cb__step { font: 400 10.5px/1.8 var(--mono); color: var(--muted-3); margin-top: 18px; }
+  .cb__step code { background: var(--aged); padding: 1px 5px; }
+  .cb__err { border-color: var(--hot); color: var(--plum); }
+</style>
+</head>
+<body>
+
+<div class="cb">
+  <p class="cb__label">spotify</p>
+  <h1 id="head">one sec…</h1>
+  <p class="cb__label" id="sub" style="letter-spacing:.06em;text-transform:none;color:var(--muted)"></p>
+
+  <textarea class="cb__code" id="code" readonly spellcheck="false"></textarea>
+  <button class="cb__btn" id="copy" type="button">COPY</button>
+
+  <div class="cb__step" id="next"></div>
+</div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get("code"), err = q.get("error");
+  var head = document.getElementById("head"), sub = document.getElementById("sub");
+  var box = document.getElementById("code"), next = document.getElementById("next");
+  var btn = document.getElementById("copy");
+
+  if (err) {
+    head.textContent = "spotify said no";
+    sub.textContent = "it sent back: " + err;
+    box.value = err;
+    box.className += " cb__err";
+    next.innerHTML = "Nothing was saved. Check the redirect URI on the app, then start over.";
+    return;
+  }
+
+  if (!code) {
+    head.textContent = "nothing here";
+    sub.textContent = "This page only does something when Spotify redirects to it.";
+    box.style.display = btn.style.display = "none";
+    next.innerHTML = "Run <code>node scripts/spotify-auth.mjs</code> and open the URL it prints.";
+    return;
+  }
+
+  head.textContent = "got it ✓";
+  sub.textContent = "Copy this code and paste it back into your terminal. It expires in about 10 minutes.";
+  box.value = code;
+  next.innerHTML = "The script is waiting with a <code>&gt;</code> prompt — paste there and hit enter.";
+
+  btn.addEventListener("click", function () {
+    box.select();
+    var done = function () { btn.textContent = "COPIED ✓"; setTimeout(function () { btn.textContent = "COPY"; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  });
+
+  box.focus(); box.select();
+})();
+</script>
+
+</body>
+</html>
