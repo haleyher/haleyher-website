@@ -93,8 +93,13 @@ node scripts/fetch-spotify.mjs    # needs the three env vars above
 
 ## Notes on the rebuild
 
-- Recreated from `design/Mixtape Site.dc.html`; the spec is `design/HANDOFF.md`.
-  Nothing in `design/` is part of the site — it's kept for reference.
+- Recreated from `design/Mixtape Site.dc.html`. **That file is the source of
+  truth** — it carries hand edits made in Claude Design. `design/HANDOFF.md`
+  describes a few annotations the template doesn't actually contain ("let me be
+  ya tour guide ~", "← press it. it's worth it", "~ it's me!", `*` scribbles
+  beside the cassette, a sign-off and tape strip on the track panels, a bio
+  paragraph in *about me*); where the two disagree, the template wins and those
+  are deliberately absent. Nothing in `design/` is served as part of the site.
 - Contact icons are self-hosted in `assets/icons/` (from simple-icons, CC0) and
   tinted with a CSS mask, so the site makes no third-party CDN requests at
   runtime. Google Fonts is the only external request.

@@ -87,8 +87,7 @@
           '<figcaption class="photo-card__cap">hi, it\'s me ~</figcaption>' +
         "</figure>" +
         '<div class="stats">' + stats + "</div>" +
-      "</div>" +
-      (t.bio ? '<p class="about__bio">' + esc(t.bio) + "</p>" : "");
+      "</div>";
   }
 
   function panelWork() {
@@ -273,11 +272,7 @@
       return '<a class="contact-row" href="' + esc(href) + '"' + ext + ">" + inner + "</a>";
     }).join("");
 
-    return '<div class="paper-note">' +
-        '<span class="tape-strip" aria-hidden="true"></span>' +
-        body + items + links +
-        '<div class="signoff">— that\'s the whole track. no extra page ~</div>' +
-      "</div>";
+    return '<div class="paper-note">' + body + items + links + "</div>";
   }
 
   var PANELS = {

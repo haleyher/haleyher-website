@@ -14,6 +14,8 @@ window.SITE = (function () {
         n: "01", name: "about me", len: "3:14",
         desc: "learn who i am",
         panel: "about",
+        // Carried over from the design file, where it likewise isn't displayed:
+        // the about panel shows the photo + stat rows only.
         bio: "Hey! I’m Haley Hernandez, a junior at MIT studying AI & Decision-Making. I’m from New Bern, NC, and I’m Colombian-Puerto Rican. I love exploring AI and data, and finding ways to use technology to solve interesting problems.",
         stats: [
           { k: "education", v: "mit '28 · ai + decision-making" },
