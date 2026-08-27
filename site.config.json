@@ -1,0 +1,18 @@
+{
+  "goodreads": {
+    "_comment": "Numeric user id, NOT the vanity name. Find it: open goodreads.com/profile/haleyher, click 'My Books', and copy the number out of the URL (e.g. /review/list/12345678-haley). Leave blank to skip the bookshelf sync.",
+    "userId": "145937470",
+    "shelfRead": "read",
+    "shelfReading": "currently-reading",
+    "maxBooks": 9
+  },
+  "letterboxd": {
+    "user": "haleyher",
+    "maxFilms": 3
+  },
+  "spotify": {
+    "_comment": "short_term = last ~4 weeks, medium_term = last ~6 months, long_term = years.",
+    "timeRange": "short_term",
+    "limit": 5
+  }
+}

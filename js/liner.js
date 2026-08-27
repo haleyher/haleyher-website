@@ -1,0 +1,39 @@
+/* Liner notes: renders the clipping cards from js/data.js. */
+
+(function () {
+  "use strict";
+
+  var S = window.SITE;
+  var mount = document.querySelector("[data-clippings]");
+  if (!mount) return;
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  mount.innerHTML = S.posts.map(function (p) {
+    var preview = p.live
+      ? '<iframe src="' + esc(p.url) + '" title="' + esc(p.title) + '" tabindex="-1" scrolling="no" loading="lazy" aria-hidden="true"></iframe>' +
+        '<span class="preview__live">● live</span>'
+      : '<span class="preview__tag">' + esc(p.img || "preview still / gif") + "</span>";
+
+    return '<a class="clip" href="' + esc(p.url) + '" target="_blank" rel="noopener" style="--tilt:' + esc(p.tilt) + '">' +
+        '<div class="clip__chrome">' +
+          '<span class="clip__dot clip__dot--first"></span>' +
+          '<span class="clip__dot"></span>' +
+          '<span class="clip__dot"></span>' +
+          '<span class="clip__url">' + esc(p.domain) + "</span>" +
+        "</div>" +
+        '<div class="clip__body">' +
+          '<div class="preview">' + preview + "</div>" +
+          '<div class="clip__text">' +
+            '<div class="clip__title">' + esc(p.title) + "</div>" +
+            '<div class="clip__blurb">' + esc(p.blurb) + "</div>" +
+            '<div class="clip__cta">read the full piece ↗</div>' +
+          "</div>" +
+        "</div>" +
+      "</a>";
+  }).join("");
+})();

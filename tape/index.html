@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the tape — haley hernandez</title>
+<meta name="description" content="Side A: work, experience, tools, contact. Side B: music, film rolls, books, half-finished ideas.">
+<meta name="theme-color" content="#f2efe6">
+<link rel="icon" href="../assets/headshot-pixel.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<div class="page">
+
+  <nav class="nav">
+    <a class="nav__brand" href="../">◉ rec — the mixtape site</a>
+    <div class="nav__links">
+      <a href="./" aria-current="page">tape</a>
+      <a href="../liner-notes/">liner notes</a>
+      <a href="#contact">say hi</a>
+    </div>
+  </nav>
+
+  <header class="deck-head">
+    <p class="deck-head__label">now playing</p>
+    <h1 class="deck-head__name">haley hernandez</h1>
+    <p class="deck-head__side" data-side-title>side a — the working half</p>
+    <span class="scribble-itsme" aria-hidden="true">~ it's me!</span>
+  </header>
+
+  <div class="cassette-stage">
+    <span class="scribble-star scribble-star--l" aria-hidden="true">✳</span>
+    <span class="scribble-star scribble-star--r" aria-hidden="true">✳</span>
+
+    <div class="cassette">
+      <span class="cassette__screw cassette__screw--tl"></span>
+      <span class="cassette__screw cassette__screw--tr"></span>
+      <span class="cassette__screw cassette__screw--bl"></span>
+      <span class="cassette__screw cassette__screw--br"></span>
+
+      <div class="cassette__label">
+        <div class="cassette__meta">
+          <span>SIDE <span data-cassette-side>A</span></span>
+          <span>C-90</span>
+        </div>
+        <div class="cassette__title" data-cassette-title>side a — the working half</div>
+        <div class="cassette__window">
+          <span class="reel reel--left"></span>
+          <span class="cassette__counter">▶ 02:41</span>
+          <span class="reel reel--right"></span>
+        </div>
+      </div>
+
+      <div class="cassette__controls">
+        <button class="btn-flip" type="button" data-flip>
+          FLIP TO SIDE <span data-flip-other>B</span> ⟲
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section class="tracklist">
+    <div class="tracklist__head">
+      <h2 class="tracklist__title" data-list-title>tracklist — side a</h2>
+      <span class="tracklist__hint">click a track to unfold it</span>
+    </div>
+    <div class="tracklist__rows" data-tracks></div>
+  </section>
+
+  <div class="liner-link-wrap">
+    <a class="liner-link" href="../liner-notes/">→ don't forget to check out the liner notes!</a>
+  </div>
+
+  <footer class="footer">
+    <span>haley hernandez © 2026</span>
+    <button class="footer__flip" type="button" data-flip>flip the tape</button>
+    <a href="../">⏏ eject</a>
+  </footer>
+
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/tape.js"></script>
+</body>
+</html>

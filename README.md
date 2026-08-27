@@ -1,0 +1,107 @@
+# haleyher.github.io — the mixtape site
+
+A personal site shaped like a cassette mixtape. Plain HTML/CSS/JS, no build step,
+no dependencies — deploys straight to GitHub Pages.
+
+| Route            | File                     | What it is                                    |
+| ---------------- | ------------------------ | --------------------------------------------- |
+| `/`              | `index.html`             | Landing — the closed cassette case            |
+| `/tape/`         | `tape/index.html`        | The tape deck: side A/B, tracks unfold in place |
+| `/liner-notes/`  | `liner-notes/index.html` | The data blog + clippings to other sites       |
+
+## Layout
+
+```
+index.html, tape/, liner-notes/   the three pages
+css/site.css                      all styles, design tokens at the top
+js/data.js                        ← EDIT THIS to change words, links, photos
+js/tape.js                        side flip, accordion, film loop, live data
+js/liner.js                       renders the clipping cards
+data/*.json                       generated — Spotify / Goodreads / Letterboxd
+scripts/                          the fetchers that generate data/
+assets/                           headshot, film roll, icons, resume
+design/                           the original prototype — reference, not shipped
+```
+
+**To change copy, links, projects, film captions or corkboard notes, edit
+`js/data.js`.** Everything else follows from it.
+
+## Deploying
+
+Settings → Pages → *Deploy from a branch* → `main` / `/ (root)`. That's it.
+`.nojekyll` is present so Jekyll doesn't touch the files.
+
+## Local preview
+
+The pages fetch `data/*.json`, which `file://` blocks, so use a server:
+
+```sh
+python3 -m http.server 8000
+# → http://127.0.0.1:8000
+```
+
+## Live data
+
+Three panels on side B pull real data. None of it can be fetched from the
+browser — Spotify needs a private token, and Goodreads and Letterboxd send no
+CORS headers — so a GitHub Action fetches at build time, commits the JSON, and
+Pages serves it as a static file.
+
+`.github/workflows/refresh-data.yml` runs daily at 07:00 UTC (and on demand via
+*Actions → refresh data → Run workflow*). If a fetch fails, the existing JSON is
+left untouched, so the site keeps the last good data. If a file is missing or
+empty, the panels fall back to the design placeholders in `js/data.js` — the
+site never renders broken.
+
+### "on repeat this month" — Spotify
+
+Top tracks are per-user, so this needs a refresh token. One-time setup:
+
+1. <https://developer.spotify.com/dashboard> → **Create app**.
+   Add the redirect URI exactly: `http://127.0.0.1:8888/callback`
+   (Spotify rejects `localhost` — it must be the loopback IP.)
+2. Mint the refresh token locally:
+   ```sh
+   SPOTIFY_CLIENT_ID=xxx SPOTIFY_CLIENT_SECRET=yyy node scripts/spotify-auth.mjs
+   ```
+   Open the printed URL, approve, and copy the token it prints back.
+3. Repo → Settings → Secrets and variables → Actions → add three secrets:
+   `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`.
+
+The refresh token doesn't expire — you only do this once. Until it's set, the
+job skips cleanly and the panel shows `[song title]` placeholders.
+
+Window and count are in `site.config.json` (`short_term` = last ~4 weeks).
+
+### "media i consume" — Goodreads + Letterboxd
+
+Both are already wired and working, no secrets needed:
+
+- **Goodreads** reads the public per-shelf RSS feed. The numeric user id is in
+  `site.config.json` (`145937470`). It is *not* the vanity name — if it ever
+  needs changing, open the profile, click *My Books*, and take the number out of
+  the URL. A private profile needs `GOODREADS_RSS_KEY` as a secret.
+- **Letterboxd** reads `letterboxd.com/<user>/rss/`. Diary entries only;
+  rewatches of the same film are collapsed to the most recent one.
+
+Run either by hand:
+
+```sh
+node scripts/fetch-shelf.mjs      # goodreads + letterboxd
+node scripts/fetch-spotify.mjs    # needs the three env vars above
+```
+
+## Notes on the rebuild
+
+- Recreated from `design/Mixtape Site.dc.html`; the spec is `design/HANDOFF.md`.
+  Nothing in `design/` is part of the site — it's kept for reference.
+- Contact icons are self-hosted in `assets/icons/` (from simple-icons, CC0) and
+  tinted with a CSS mask, so the site makes no third-party CDN requests at
+  runtime. Google Fonts is the only external request.
+- The design sized several elements with `content-box`; this stylesheet uses a
+  `border-box` reset, so those values are pre-added (e.g. the reels are `66px`
+  and `82px` outer, not `52px` + border). Comments mark each one.
+- The guestbook UI in the prototype was already removed from the tracklist and
+  needs a backend to persist, so it isn't included.
+- `/tape/#contact` opens that track directly — that's what the nav's "say hi"
+  link uses. Any track works: `#about-me`, `#media-i-consume`, and so on.

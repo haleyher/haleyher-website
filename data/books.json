@@ -1,0 +1,69 @@
+{
+  "updated": "2026-08-27T05:17:45.802Z",
+  "source": "goodreads",
+  "books": [
+    {
+      "title": "Everything I Know About Love",
+      "author": "Dolly Alderton",
+      "url": "https://www.goodreads.com/review/show/8665822234?utm_medium=api&utm_source=rss",
+      "rating": 2,
+      "reading": false
+    },
+    {
+      "title": "The Perks of Being a Wallflower",
+      "author": "Stephen Chbosky",
+      "url": "https://www.goodreads.com/review/show/6868905249?utm_medium=api&utm_source=rss",
+      "rating": 3,
+      "reading": false
+    },
+    {
+      "title": "Things to Make and Do in the Fourth Dimension",
+      "author": "Matt Parker",
+      "url": "https://www.goodreads.com/review/show/4559519108?utm_medium=api&utm_source=rss",
+      "rating": null,
+      "reading": true
+    },
+    {
+      "title": "One Hundred Years of Solitude",
+      "author": "Gabriel García Márquez",
+      "url": "https://www.goodreads.com/review/show/5607449548?utm_medium=api&utm_source=rss",
+      "rating": 4,
+      "reading": false
+    },
+    {
+      "title": "The Bomber Mafia: A Dream, a Temptation, and the Longest…",
+      "author": "Malcolm Gladwell",
+      "url": "https://www.goodreads.com/review/show/5627547199?utm_medium=api&utm_source=rss",
+      "rating": 3,
+      "reading": false
+    },
+    {
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "url": "https://www.goodreads.com/review/show/4976741341?utm_medium=api&utm_source=rss",
+      "rating": 4,
+      "reading": false
+    },
+    {
+      "title": "Norwegian Wood",
+      "author": "Haruki Murakami",
+      "url": "https://www.goodreads.com/review/show/4900528481?utm_medium=api&utm_source=rss",
+      "rating": 4,
+      "reading": false
+    },
+    {
+      "title": "A Clockwork Orange",
+      "author": "Anthony Burgess",
+      "url": "https://www.goodreads.com/review/show/4871541465?utm_medium=api&utm_source=rss",
+      "rating": 5,
+      "reading": false
+    },
+    {
+      "title": "The Hellbound Heart",
+      "author": "Clive Barker",
+      "url": "https://www.goodreads.com/review/show/5034226553?utm_medium=api&utm_source=rss",
+      "rating": 2,
+      "reading": false
+    }
+  ]
+}

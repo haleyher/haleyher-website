@@ -1,0 +1,33 @@
+{
+  "updated": "2026-08-27T05:12:48.254Z",
+  "source": "letterboxd",
+  "films": [
+    {
+      "title": "The Odyssey",
+      "year": "2026",
+      "rating": 4,
+      "stars": "★★★★",
+      "note": "rewatch",
+      "url": "https://letterboxd.com/haleyher/film/the-odyssey-2026/1/",
+      "watched": "2026-08-19"
+    },
+    {
+      "title": "Toy Story 5",
+      "year": "2026",
+      "rating": 5,
+      "stars": "★★★★★",
+      "note": "I cried with my mom",
+      "url": "https://letterboxd.com/haleyher/film/toy-story-5/",
+      "watched": "2026-08-17"
+    },
+    {
+      "title": "The Drama",
+      "year": "2026",
+      "rating": 3.5,
+      "stars": "★★★½",
+      "note": "the score reminded me of the tv…",
+      "url": "https://letterboxd.com/haleyher/film/the-drama/",
+      "watched": "2026-07-19"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+name: refresh data
+
+# Pulls Spotify top tracks + Goodreads/Letterboxd feeds and commits the
+# resulting data/*.json. GitHub Pages then serves them as static files.
+
+on:
+  schedule:
+    # daily at 07:00 UTC — Spotify's "last 4 weeks" window moves every day
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: spotify — on repeat this month
+        continue-on-error: true
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: node scripts/fetch-spotify.mjs
+
+      - name: goodreads + letterboxd — media i consume
+        continue-on-error: true
+        env:
+          GOODREADS_USER_ID: ${{ secrets.GOODREADS_USER_ID }}
+          GOODREADS_RSS_KEY: ${{ secrets.GOODREADS_RSS_KEY }}
+          LETTERBOXD_USER: ${{ vars.LETTERBOXD_USER }}
+        run: node scripts/fetch-shelf.mjs
+
+      - name: commit if anything changed
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "chore: refresh tape data"
+          git push
