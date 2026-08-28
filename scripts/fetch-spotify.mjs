@@ -49,8 +49,16 @@ try {
 } catch (e) {
   // Existing data/spotify.json is left alone, so the site keeps last-good data.
   console.error(`✗ spotify auth failed: ${e.message}`);
-  console.error("  Check the three secrets. If the refresh token was revoked, " +
-    "re-run: node scripts/spotify-auth.mjs");
+  if (/invalid_grant|Invalid refresh token/i.test(e.message)) {
+    console.error("\n  The refresh token doesn't belong to this client id. A token is bound to\n" +
+      "  the app that issued it, so mixing apps gives exactly this error.\n" +
+      "  Re-mint one against the current .env credentials:\n\n" +
+      "      node scripts/spotify-auth.mjs\n");
+  } else if (/invalid_client/i.test(e.message)) {
+    console.error("\n  SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET don't match a real app.\n");
+  } else {
+    console.error("  Check the three values in .env.\n");
+  }
   process.exit(1);
 }
 

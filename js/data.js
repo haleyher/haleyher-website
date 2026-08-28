@@ -57,12 +57,14 @@ window.SITE = (function () {
         n: "06", name: "contact", len: "2:05",
         desc: "email, socials, carrier pigeon",
         links: [
-          { icon: "linkedin", label: "linkedin", v: "www.linkedin.com/in/haleyher", href: "https://www.linkedin.com/in/haleyher" },
-          { icon: "github", label: "github", v: "@haleyher", href: "https://github.com/haleyher" },
-          { icon: "instagram", label: "insta", v: "@_haleyher", href: "https://instagram.com/_haleyher" },
-          { icon: "x", label: "twitter", v: "@honiluna", href: "https://twitter.com/honiluna" },
-          { icon: "maildotru", label: "email", v: "haleyher@mit.edu", href: "mailto:haleyher@mit.edu" },
-          { chip: "rm", label: "roost (snail mail)", v: "@haleyher" }
+          // icon = filename in assets/icons/ (svg or png; used as a CSS mask, so
+          // only its alpha matters — every chip gets tinted plum)
+          { icon: "linkedin.svg", label: "linkedin", v: "www.linkedin.com/in/haleyher", href: "https://www.linkedin.com/in/haleyher" },
+          { icon: "github.svg", label: "github", v: "@haleyher", href: "https://github.com/haleyher" },
+          { icon: "instagram.svg", label: "insta", v: "@_haleyher", href: "https://instagram.com/_haleyher" },
+          { icon: "x.svg", label: "twitter", v: "@honiluna", href: "https://twitter.com/honiluna" },
+          { icon: "maildotru.svg", label: "email", v: "haleyher@mit.edu", href: "mailto:haleyher@mit.edu" },
+          { icon: "roost.png", label: "roost (snail mail)", v: "@haleyher" }
         ]
       }
     ]
@@ -85,7 +87,7 @@ window.SITE = (function () {
   const workCards = [
     { t: "disappearing third spaces", tag: "data essay · live site ↗", url: "https://haleyher.github.io/Disappearing-Third-Spaces/", tilt: "-1deg", live: true },
     { t: "galaxy classification", tag: "ensemble mlps · 80% acc", url: "", tilt: ".8deg" },
-    { t: "architectural interpretability", tag: "resnet-50 vs vit · grad-cam", url: "", tilt: "-.5deg" },
+    { t: "architectural interpretability", tag: "resnet-50 vs vit · grad-cam", url: "architecture/", tilt: "-.5deg" },
     { t: "[next project]", tag: "in the works", url: "", tilt: "1.2deg" }
   ];
 
@@ -139,9 +141,10 @@ window.SITE = (function () {
     {
       title: "architectural classification & interpretability",
       blurb: "resnet-50 vs vision transformers — what the models actually look at.",
-      url: "https://haleyher.github.io/architecture",
-      domain: "haleyher.github.io/architecture",
-      tilt: ".8deg", img: "preview still / gif"
+      // lives on this site: a page that embeds the paper
+      url: "architecture/",
+      domain: "the paper · 9pp pdf",
+      tilt: ".8deg", img: "9-page paper · pdf", sameSite: true
     }
   ];
 

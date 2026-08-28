@@ -23,6 +23,13 @@
     return /^(https?:|mailto:|\/|\.\/|\.\.\/|#)/i.test(u) ? u : "";
   }
 
+  /* Pages live at different depths, so a site-relative url like "architecture/"
+     has to resolve against the site root, not the current page. */
+  function resolve(u) {
+    if (!u) return "";
+    return /^(https?:|mailto:|#|\/)/i.test(u) ? u : ROOT + u;
+  }
+
   function slug(s) {
     return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
@@ -92,7 +99,7 @@
 
   function panelWork() {
     return '<div class="work-grid">' + S.workCards.map(function (w) {
-      var href = safeUrl(w.url);
+      var href = safeUrl(resolve(w.url));
       var inner =
         '<div class="preview">' +
           (w.live
@@ -102,8 +109,11 @@
         '<div class="work-tile__title">' + esc(w.t) + "</div>" +
         '<div class="work-tile__tag">' + esc(w.tag) + "</div>";
 
+      // pages on this site open in the same tab; other people's sites get a new one
+      var ext = href.indexOf(ROOT) === 0 ? "" : ' target="_blank" rel="noopener"';
+
       return href
-        ? '<a class="work-tile" href="' + esc(href) + '" target="_blank" rel="noopener"' + tiltAttr(w.tilt) + ">" + inner + "</a>"
+        ? '<a class="work-tile" href="' + esc(href) + '"' + ext + tiltAttr(w.tilt) + ">" + inner + "</a>"
         : '<div class="work-tile"' + tiltAttr(w.tilt) + ">" + inner + "</div>";
     }).join("") + "</div>";
   }
@@ -260,7 +270,7 @@
 
     var links = (t.links || []).map(function (l) {
       var chip = l.icon
-        ? '<i style="--icon:url(' + ROOT + "assets/icons/" + esc(l.icon) + '.svg)"></i>'
+        ? '<i style="--icon:url(' + ROOT + "assets/icons/" + esc(l.icon) + ')"></i>'
         : esc(l.chip || "");
       var inner =
         '<span class="contact-row__chip" aria-hidden="true">' + chip + "</span>" +

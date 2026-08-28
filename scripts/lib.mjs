@@ -61,7 +61,16 @@ export async function getText(url, init) {
     ...init,
     headers: { "user-agent": "haleyher.github.io data sync", ...(init?.headers || {}) }
   });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${url}`);
+  if (!res.ok) {
+    // Surface the API's own explanation — "400 Bad Request" alone says nothing.
+    let detail = "";
+    try {
+      const body = await res.text();
+      const j = JSON.parse(body);
+      detail = j.error_description || j.error?.message || j.error || body.slice(0, 200);
+    } catch { /* non-JSON body; the status will have to do */ }
+    throw new Error(`${res.status} ${res.statusText}${detail ? ` — ${detail}` : ""} (${url})`);
+  }
   return res.text();
 }
 
