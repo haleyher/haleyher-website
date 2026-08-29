@@ -52,23 +52,24 @@ window.SITE = (function () {
         n: "05", name: "tools & affiliations", len: "1:47",
         desc: "the software and the people",
         panel: "toolkit"
-      },
-      {
-        n: "06", name: "contact", len: "2:05",
-        desc: "email, socials, carrier pigeon",
-        links: [
-          // icon = filename in assets/icons/ (svg or png; used as a CSS mask, so
-          // only its alpha matters — every chip gets tinted plum)
-          { icon: "linkedin.svg", label: "linkedin", v: "www.linkedin.com/in/haleyher", href: "https://www.linkedin.com/in/haleyher" },
-          { icon: "github.svg", label: "github", v: "@haleyher", href: "https://github.com/haleyher" },
-          { icon: "instagram.svg", label: "insta", v: "@_haleyher", href: "https://instagram.com/_haleyher" },
-          { icon: "x.svg", label: "twitter", v: "@honiluna", href: "https://twitter.com/honiluna" },
-          { icon: "maildotru.svg", label: "email", v: "haleyher@mit.edu", href: "mailto:haleyher@mit.edu" },
-          { icon: "roost.png", label: "roost (snail mail)", v: "@haleyher" }
-        ]
       }
     ]
   };
+
+  /* ---- contact: lives on the credits page now, not in the tracklist ------
+     icon = filename in assets/icons/ (svg or png; used as a CSS mask, so only
+     its alpha matters — every chip gets tinted plum).
+     ---------------------------------------------------------------------- */
+
+  const contact = [
+    { icon: "maildotru.svg", label: "email", v: "haleyher@mit.edu", href: "mailto:haleyher@mit.edu" },
+    { icon: "github.svg", label: "github", v: "@haleyher", href: "https://github.com/haleyher" },
+    { icon: "linkedin.svg", label: "linkedin", v: "www.linkedin.com/in/haleyher", href: "https://www.linkedin.com/in/haleyher" },
+    { icon: "instagram.svg", label: "insta", v: "@_haleyher", href: "https://instagram.com/_haleyher" },
+    { icon: "x.svg", label: "twitter", v: "@honiluna", href: "https://twitter.com/honiluna" },
+    { icon: "substack.svg", label: "substack", v: "@haleyher", href: "https://substack.com/@haleyher" },
+    { icon: "roost.png", label: "roost (snail mail)", v: "@haleyher" }
+  ];
 
   /* ---- SIDE B: the rest of me ------------------------------------------ */
 
@@ -86,8 +87,10 @@ window.SITE = (function () {
 
   const workCards = [
     { t: "disappearing third spaces", tag: "data essay · live site ↗", url: "https://haleyher.github.io/Disappearing-Third-Spaces/", tilt: "-1deg", live: true },
-    { t: "galaxy classification", tag: "ensemble mlps · 80% acc", url: "", tilt: ".8deg" },
-    { t: "architectural interpretability", tag: "resnet-50 vs vit · grad-cam", url: "architecture/", tilt: "-.5deg" },
+    { t: "architectural interpretability", tag: "resnet-50 vs vit · grad-cam", url: "architecture/", tilt: "-.5deg",
+      thumb: "assets/architecture-thumb.jpg" },
+    { t: "galaxy classification", tag: "ensemble mlps · 80% acc", url: "galaxies/", tilt: ".8deg",
+      thumb: "assets/galaxy-thumb.jpg" },
     { t: "[next project]", tag: "in the works", url: "", tilt: "1.2deg" }
   ];
 
@@ -96,8 +99,19 @@ window.SITE = (function () {
   const chips = {
     languages: ["python", "sql", "r", "java", "typescript", "javascript", "matlab", "julia"],
     software: ["pytorch", "tensorflow", "react", "aws", "gcp", "git", "pandas", "numpy"],
-    affiliations: "colorstack · rewriting the code · management leadership for tomorrow · the greenwood project · hispanic scholarship fund · girls who code · girl scouts of america".split(/\s*[·•]\s*/),
+    affiliations: "colorstack · rewriting the code · management leadership for tomorrow · the greenwood project · mites · google code next · hispanic scholarship fund · girls who code · girl scouts of america".split(/\s*[·•]\s*/),
     programs: "goldman sachs possibilities summit · susquehanna discovery day · liberty mutual women in tech summit · d.e. shaw connect · bloomberg women in data forum · meet millennium · capital one analyst summit".split(/\s*[·•]\s*/)
+  };
+
+  /* ---- webring ----------------------------------------------------------
+     `from` must match this site's canonical url in the ring's members.js —
+     it normalises protocol / www / trailing slash, but not the path.
+     ---------------------------------------------------------------------- */
+
+  const webring = {
+    name: "cybernetics webring",
+    hub: "https://cyb3r17.github.io/Cybernetics-Webring/",
+    from: "https://haleyher.github.io/haleyher-website"
   };
 
   /* ---- film roll: edit one line per photo -------------------------------- */
@@ -118,6 +132,7 @@ window.SITE = (function () {
     { txt: "24-Hour Clock of the Average person, using The American Time Survey", tag: "data article idea", bg: "#f9dce9", tilt: "-1.8deg", pin: "#e8479b" },
     { txt: "Car Risk Profile — using existing research data on car heights", tag: "data article idea", bg: "#f6f3ea", tilt: "1.2deg", pin: "#8f4a63" },
     { txt: "Interstellar black hole effect on images", tag: "touch designer idea", bg: "#e6e1d3", tilt: "-.5deg", pin: "#e8479b" },
+    { txt: "learn to do cross-stitching (for real, not just in css)", tag: "craft idea", bg: "#f9dce9", tilt: "1.6deg", pin: "#8f4a63" },
     { txt: "[your next half-idea goes here]", tag: "???", bg: "#f6f3ea", tilt: "2deg", pin: "#8f4a63" }
   ];
 
@@ -132,19 +147,31 @@ window.SITE = (function () {
       tilt: "-.6deg", live: true
     },
     {
-      title: "galaxy classification with ensemble mlps",
-      blurb: "dual-mlp ensemble, 80% test accuracy on elliptical galaxies.",
-      url: "https://haleyher.github.io/galaxies",
-      domain: "haleyher.github.io/galaxies",
-      tilt: "-1.2deg", img: "preview still / gif"
-    },
-    {
       title: "architectural classification & interpretability",
       blurb: "resnet-50 vs vision transformers — what the models actually look at.",
       // lives on this site: a page that embeds the paper
       url: "architecture/",
       domain: "the paper · 9pp pdf",
-      tilt: ".8deg", img: "9-page paper · pdf", sameSite: true
+      tilt: ".8deg", img: "9-page paper · pdf", sameSite: true,
+      thumb: "assets/architecture-thumb.jpg"
+    },
+    {
+      title: "galaxy classification with ensemble mlps",
+      blurb: "dual-mlp ensemble, 80% test accuracy on elliptical galaxies.",
+      // lives on this site: report + julia notebook
+      url: "galaxies/",
+      domain: "the report · 2pp pdf",
+      tilt: "-1.2deg", img: "report + notebook · pdf", sameSite: true,
+      thumb: "assets/galaxy-thumb.jpg"
+    },
+    {
+      title: "quantum computing & banking security",
+      blurb: "science writing — what quantum does to the encryption behind your bank.",
+      // lives on this site
+      url: "quantum-banking/",
+      domain: "science writing · 4pp pdf",
+      tilt: ".4deg", img: "4-page piece · pdf", sameSite: true,
+      thumb: "assets/quantum-thumb.jpg"
     }
   ];
 
@@ -196,5 +223,5 @@ window.SITE = (function () {
 
   const stubTilts = ["-1.4deg", ".9deg", "-.5deg"];
 
-  return { A, B, workCards, chips, roll, drafts, posts, profiles, fallback, spineStyles, stubTilts };
+  return { A, B, contact, workCards, chips, roll, drafts, posts, profiles, fallback, spineStyles, stubTilts, webring };
 })();

@@ -104,7 +104,9 @@
         '<div class="preview">' +
           (w.live
             ? '<iframe src="' + esc(href) + '" title="' + esc(w.t) + '" tabindex="-1" scrolling="no" loading="lazy" aria-hidden="true"></iframe>'
-            : '<span class="preview__tag">project shot</span>') +
+            : w.thumb
+              ? '<img class="preview__img" src="' + ROOT + esc(w.thumb) + '" alt="" loading="lazy">'
+              : '<span class="preview__tag">project shot</span>') +
         "</div>" +
         '<div class="work-tile__title">' + esc(w.t) + "</div>" +
         '<div class="work-tile__tag">' + esc(w.tag) + "</div>";
@@ -126,12 +128,27 @@
     }).join("") + "</div>";
   }
 
+  function webringRow() {
+    var r = S.webring;
+    if (!r) return "";
+    var nav = function (dir) {
+      return r.hub + "?nav=" + dir + "&from=" + encodeURIComponent(r.from);
+    };
+    return '<div class="chip-label">webring</div>' +
+      '<div class="webring">' +
+        '<a class="webring__arrow" href="' + esc(nav("prev")) + '" title="previous site" rel="noopener">←</a>' +
+        '<a class="webring__name" href="' + esc(r.hub) + '" rel="noopener">' + esc(r.name) + "</a>" +
+        '<a class="webring__arrow" href="' + esc(nav("next")) + '" title="next site" rel="noopener">→</a>' +
+      "</div>";
+  }
+
   function panelToolkit() {
     return "<div>" +
       '<div class="chip-label">languages</div>' + chipRow(S.chips.languages, "outline") +
       '<div class="chip-label">software &amp; tools</div>' + chipRow(S.chips.software, "filled") +
       '<div class="chip-label">affiliations</div>' + chipRow(S.chips.affiliations, "outline") +
       '<div class="chip-label">programs</div>' + chipRow(S.chips.programs, "filled") +
+      webringRow() +
       "</div>";
   }
 
@@ -423,7 +440,7 @@
   }
 
   /* ==========================================================================
-     deep links — /tape/#contact opens that track (used by the "say hi" nav)
+     deep links — /tape/#about-me, #media-i-consume, … open that track directly
      ========================================================================== */
 
   function applyHash() {

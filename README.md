@@ -8,6 +8,10 @@ no dependencies — deploys straight to GitHub Pages.
 | `/`              | `index.html`             | Landing — the closed cassette case            |
 | `/tape/`         | `tape/index.html`        | The tape deck: side A/B, tracks unfold in place |
 | `/liner-notes/`  | `liner-notes/index.html` | The data blog + clippings to other sites       |
+| `/credits/`      | `credits/index.html`     | Contact + colophon                             |
+| `/architecture/` | `architecture/index.html`| The CV paper, embedded as a PDF                |
+| `/galaxies/`     | `galaxies/index.html`    | The ensemble-MLP report + Julia notebook       |
+| `/quantum-banking/` | `quantum-banking/index.html` | Science-writing piece on quantum + encryption |
 
 ## Layout
 
@@ -138,5 +142,6 @@ node scripts/fetch-spotify.mjs    # needs the three env vars above
   and `82px` outer, not `52px` + border). Comments mark each one.
 - The guestbook UI in the prototype was already removed from the tracklist and
   needs a backend to persist, so it isn't included.
-- `/tape/#contact` opens that track directly — that's what the nav's "say hi"
-  link uses. Any track works: `#about-me`, `#media-i-consume`, and so on.
+- Contact lives on `/credits/`, not in the tracklist — the design's track 06
+  became its own page (cassette-style credits + a colophon).
+- `/tape/#about-me`, `/tape/#media-i-consume` etc. open that track directly.
