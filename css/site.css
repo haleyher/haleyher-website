@@ -652,6 +652,8 @@ a { color: var(--plum); }
   transform: rotate(-1deg);
 }
 
+.panel-actions { margin-top: 14px; }
+
 /* experience / leadership entries */
 
 .entry {
@@ -1791,6 +1793,101 @@ a.song:hover .song__title { color: #fff; }
   .credit dd { text-align: left; }
   .insert__foot { flex-direction: column; align-items: flex-start; }
   .insert__legal { text-align: left; }
+}
+
+/* ---- live-site project page: framed screenshot + writeup ---------------- */
+
+.shot {
+  position: relative;
+  display: block;
+  background: var(--panel);
+  border: 1px dashed var(--dash);
+  padding: 10px 10px 8px;
+  transform: rotate(-.25deg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+  text-decoration: none;
+  transition: box-shadow .15s ease;
+}
+
+.shot:hover { box-shadow: 0 12px 24px rgba(0, 0, 0, .2); }
+
+.shot img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rule);
+}
+
+/* live embed of an external site, scaled so the desktop layout fits */
+.live-frame {
+  position: relative;
+  display: block;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--aged);
+}
+
+.live-frame iframe {
+  width: 200%;
+  height: 200%;
+  transform: scale(.5);
+  transform-origin: top left;
+  border: 0;
+  display: block;
+  pointer-events: none;   /* the surrounding card is the link */
+}
+
+.live-frame__badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font: 400 8px var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: var(--hot);
+  color: #fff;
+  padding: 3px 7px;
+}
+
+@media (max-width: 760px) {
+  .live-frame { height: 300px; }
+}
+
+.shot__cap {
+  display: block;
+  font: 400 9.5px var(--mono);
+  color: var(--plum);
+  padding-top: 7px;
+  text-decoration: underline;
+}
+
+.writeup {
+  width: 100%;
+  margin: 30px auto 0;
+  padding: 0 30px;
+}
+
+.writeup .chip-label { margin-bottom: 10px; }
+
+.writeup .paper-note { padding: 14px 20px 16px; }
+
+.writeup__head {
+  font: 600 21px/1.1 var(--hand);
+  color: var(--hot);
+  margin: 18px 0 6px;
+}
+
+.writeup__head:first-of-type { margin-top: 4px; }
+
+.writeup__p {
+  font: 400 10.5px/1.85 var(--mono);
+  color: var(--muted-3);
+  margin: 0 0 10px;
+  max-width: 74ch;
+}
+
+@media (max-width: 760px) {
+  .writeup { padding-left: 20px; padding-right: 20px; }
 }
 
 /* ==========================================================================

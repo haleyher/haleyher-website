@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shpe mit website — haley hernandez</title>
+<meta name="description" content="Rebuilding the MIT SHPE chapter site: a points database, a calendar that runs itself, and a site that finally shows up in search.">
+<meta name="theme-color" content="#f2efe6">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<div class="page">
+
+  <nav class="nav">
+    <a class="nav__brand" href="../">◉ rec — the mixtape site</a>
+    <div class="nav__links">
+      <a href="../tape/">tape</a>
+      <a href="../liner-notes/">liner notes</a>
+      <a href="../credits/">credits</a>
+    </div>
+  </nav>
+
+  <header class="doc-head">
+    <p class="doc-head__label">selected work · live site</p>
+    <h1 class="doc-head__title">shpe mit website</h1>
+    <p class="doc-head__sub">i rebuilt my chapter's site so we could finally track points — and so people could find us</p>
+    <p class="doc-head__meta">react · typescript · vite · tailwind · google apps script</p>
+
+    <div class="doc-actions">
+      <a class="doc-btn" href="https://shpe.mit.edu/" target="_blank" rel="noopener">VISIT SHPE.MIT.EDU ↗</a>
+      <a class="doc-btn doc-btn--ghost" href="https://github.com/haleyher/shpe-mit-website" target="_blank" rel="noopener">THE CODE ↗</a>
+    </div>
+
+    <p class="doc-head__repo">mit chapter of the society of hispanic professional engineers ·
+      i've been social chair and now vice president ·
+      <a href="https://github.com/haleyher/shpe-mit-website" target="_blank" rel="noopener">haleyher/shpe-mit-website</a></p>
+  </header>
+
+  <div class="doc-wrap">
+    <a class="shot" href="https://shpe.mit.edu/" target="_blank" rel="noopener">
+      <span class="tape-strip" aria-hidden="true"></span>
+      <span class="live-frame">
+        <!-- the real site, rendered at 2x and scaled back down so the desktop
+             layout fits; pointer-events are off so the whole card stays a link -->
+        <iframe src="https://shpe.mit.edu/" title="SHPE MIT homepage, live"
+                tabindex="-1" scrolling="no" loading="lazy" aria-hidden="true"></iframe>
+        <span class="live-frame__badge">● live</span>
+      </span>
+      <span class="shot__cap">shpe.mit.edu — click to open the live site ↗</span>
+    </a>
+  </div>
+
+  <section class="writeup">
+
+    <h2 class="chip-label">what i did</h2>
+
+    <div class="paper-note">
+      <span class="tape-strip" aria-hidden="true"></span>
+
+      <h3 class="writeup__head">a points database, from scratch</h3>
+      <p class="writeup__p">The part I'm proudest of. SHPE members earn points for showing up —
+        professional events, socials, community service — and there was no real way to keep
+        track of it. I built one into the site: members sign in, and their points come out of a
+        live database instead of somebody's spreadsheet-of-record.</p>
+      <p class="writeup__p">Under the hood it's a Google Sheet as the database (members, events,
+        entries), a Google Apps Script deployment as the server, and Sign in with Slack for
+        login — so it runs on things the chapter already had, costs nothing, and the next board
+        can keep using it without me.</p>
+
+      <h3 class="writeup__head">reviving the site</h3>
+      <p class="writeup__p">I've been social chair and I'm now vice president, and the old site
+        had gone stale. I rebuilt it in React, TypeScript, Vite and Tailwind, and moved
+        everything a future officer would need to change — exec board, sponsors, homepage copy,
+        events — into plain data files they can edit without touching layout code. The events
+        calendar reads straight from a public Google Calendar, so adding an event to the
+        calendar updates the website.</p>
+
+      <h3 class="writeup__head">making it findable</h3>
+      <p class="writeup__p">The old site didn't come up in Google searches, which is a real
+        problem for a chapter that wants new members and sponsors to find it. Fixing that was
+        part of the rebuild.</p>
+
+      <p class="signoff">— 200+ members, 45+ events a year, one shared source of truth ~</p>
+    </div>
+  </section>
+
+  <div class="liner-link-wrap">
+    <a class="liner-link" href="../tape/#selected-work">← back to the tape</a>
+    <a class="liner-link liner-link--alt" href="../liner-notes/">…or the liner notes!</a>
+  </div>
+
+  <footer class="footer">
+    <span>haley hernandez © 2026</span>
+    <span>flip the tape</span>
+    <a href="../tape/">⏮ back to the tape</a>
+  </footer>
+
+</div>
+
+</body>
+</html>

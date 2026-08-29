@@ -100,12 +100,17 @@
   function panelWork() {
     return '<div class="work-grid">' + S.workCards.map(function (w) {
       var href = safeUrl(resolve(w.url));
+      // a card can link to a write-up here while previewing the real site
+      var frameSrc = safeUrl(resolve(w.liveSrc || w.url));
       var inner =
         '<div class="preview">' +
           (w.live
-            ? '<iframe src="' + esc(href) + '" title="' + esc(w.t) + '" tabindex="-1" scrolling="no" loading="lazy" aria-hidden="true"></iframe>'
+            ? '<iframe src="' + esc(frameSrc) + '" title="' + esc(w.t) + '" tabindex="-1" scrolling="no" loading="lazy" aria-hidden="true"></iframe>' +
+              '<span class="preview__live">● live</span>'
             : w.thumb
-              ? '<img class="preview__img" src="' + ROOT + esc(w.thumb) + '" alt="" loading="lazy">'
+              ? '<img class="preview__img" src="' + ROOT + esc(w.thumb) + '"'
+          + (w.thumbPos ? ' style="object-position:' + esc(w.thumbPos) + '"' : '')
+          + ' alt="" loading="lazy">'
               : '<span class="preview__tag">project shot</span>') +
         "</div>" +
         '<div class="work-tile__title">' + esc(w.t) + "</div>" +
@@ -299,7 +304,18 @@
       return '<a class="contact-row" href="' + esc(href) + '"' + ext + ">" + inner + "</a>";
     }).join("");
 
-    return '<div class="paper-note">' + body + items + links + "</div>";
+    var button = "";
+    if (t.button && safeUrl(resolve(t.button.href))) {
+      var bhref = resolve(t.button.href);
+      var bext = /^https?:/i.test(bhref) ? "" : ' target="_blank" rel="noopener"';
+      button = '<div class="panel-actions">' +
+          '<a class="doc-btn doc-btn--ghost" href="' + esc(bhref) + '"' + bext + ">" +
+            esc(t.button.label) +
+          "</a>" +
+        "</div>";
+    }
+
+    return '<div class="paper-note">' + body + items + links + button + "</div>";
   }
 
   var PANELS = {

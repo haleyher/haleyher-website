@@ -27,7 +27,9 @@
       ? '<iframe src="' + esc(href) + '" title="' + esc(p.title) + '" tabindex="-1" scrolling="no" loading="lazy" aria-hidden="true"></iframe>' +
         '<span class="preview__live">● live</span>'
       : p.thumb
-        ? '<img class="preview__img" src="' + ROOT + esc(p.thumb) + '" alt="" loading="lazy">' +
+        ? '<img class="preview__img" src="' + ROOT + esc(p.thumb) + '"'
+          + (p.thumbPos ? ' style="object-position:' + esc(p.thumbPos) + '"' : '')
+          + ' alt="" loading="lazy">' +
           (p.img ? '<span class="preview__tag">' + esc(p.img) + "</span>" : "")
         : '<span class="preview__tag">' + esc(p.img || "preview still / gif") + "</span>";
 

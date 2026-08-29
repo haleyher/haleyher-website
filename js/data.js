@@ -26,12 +26,13 @@ window.SITE = (function () {
       },
       {
         n: "02", name: "selected work", len: "4:02",
-        desc: "four projects i'd actually show you",
+        desc: "projects i want you to see",
         panel: "work"
       },
       {
         n: "03", name: "work experiences", len: "2:38",
-        desc: "education, jobs, the pdf version",
+        desc: "education, jobs, the resume",
+        button: { label: "SEE THE RESUME ↗", href: "assets/resume.pdf" },
         items: [
           { h: "liberty mutual insurance — data engineer intern", b: "jun 2026 – now · automated data-pipeline scheduling and rolling 17-quarter retention logic with snowflake, aws + sql for tech finance reporting." },
           { h: "mit senseable city lab — undergrad researcher", b: "sept 2025 – jan 2026 · built a tweet + llm detection system to find and map undocumented landslides in rio de janeiro." },
@@ -89,9 +90,12 @@ window.SITE = (function () {
     { t: "disappearing third spaces", tag: "data essay · live site ↗", url: "https://haleyher.github.io/Disappearing-Third-Spaces/", tilt: "-1deg", live: true },
     { t: "architectural interpretability", tag: "resnet-50 vs vit · grad-cam", url: "architecture/", tilt: "-.5deg",
       thumb: "assets/architecture-thumb.jpg" },
+    { t: "shpe mit website", tag: "react · points database ↗", url: "shpe/", tilt: "1.2deg",
+      live: true, liveSrc: "https://shpe.mit.edu/",
+      thumb: "assets/shpe-thumb.jpg", thumbPos: "50% 90%" },
     { t: "galaxy classification", tag: "ensemble mlps · 80% acc", url: "galaxies/", tilt: ".8deg",
-      thumb: "assets/galaxy-thumb.jpg" },
-    { t: "[next project]", tag: "in the works", url: "", tilt: "1.2deg" }
+      thumb: "assets/galaxy-thumb.jpg" }
+
   ];
 
   /* ---- toolkit chips ---------------------------------------------------- */
