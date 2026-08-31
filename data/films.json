@@ -1,7 +1,25 @@
 {
-  "updated": "2026-08-27T05:12:48.254Z",
+  "updated": "2026-08-31T14:51:36.436Z",
   "source": "letterboxd",
   "films": [
+    {
+      "title": "Tony",
+      "year": "2026",
+      "rating": 2.5,
+      "stars": "★★½",
+      "note": "(2026)",
+      "url": "https://letterboxd.com/haleyher/film/tony-2026/",
+      "watched": "2026-08-30"
+    },
+    {
+      "title": "The Accidental Husband",
+      "year": "2008",
+      "rating": 3.5,
+      "stars": "★★★½",
+      "note": "I really like the cultural…",
+      "url": "https://letterboxd.com/haleyher/film/the-accidental-husband/",
+      "watched": "2026-08-30"
+    },
     {
       "title": "The Odyssey",
       "year": "2026",
@@ -10,24 +28,6 @@
       "note": "rewatch",
       "url": "https://letterboxd.com/haleyher/film/the-odyssey-2026/1/",
       "watched": "2026-08-19"
-    },
-    {
-      "title": "Toy Story 5",
-      "year": "2026",
-      "rating": 5,
-      "stars": "★★★★★",
-      "note": "I cried with my mom",
-      "url": "https://letterboxd.com/haleyher/film/toy-story-5/",
-      "watched": "2026-08-17"
-    },
-    {
-      "title": "The Drama",
-      "year": "2026",
-      "rating": 3.5,
-      "stars": "★★★½",
-      "note": "the score reminded me of the tv…",
-      "url": "https://letterboxd.com/haleyher/film/the-drama/",
-      "watched": "2026-07-19"
     }
   ]
 }
