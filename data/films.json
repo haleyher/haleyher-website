@@ -1,7 +1,16 @@
 {
-  "updated": "2026-08-31T14:51:36.436Z",
+  "updated": "2026-09-03T11:56:32.802Z",
   "source": "letterboxd",
   "films": [
+    {
+      "title": "Coyote vs. Acme",
+      "year": "2026",
+      "rating": 5,
+      "stars": "★★★★★",
+      "note": "Genuinely such an awesum movie",
+      "url": "https://letterboxd.com/haleyher/film/coyote-vs-acme/",
+      "watched": "2026-09-02"
+    },
     {
       "title": "Tony",
       "year": "2026",
@@ -19,15 +28,6 @@
       "note": "I really like the cultural…",
       "url": "https://letterboxd.com/haleyher/film/the-accidental-husband/",
       "watched": "2026-08-30"
-    },
-    {
-      "title": "The Odyssey",
-      "year": "2026",
-      "rating": 4,
-      "stars": "★★★★",
-      "note": "rewatch",
-      "url": "https://letterboxd.com/haleyher/film/the-odyssey-2026/1/",
-      "watched": "2026-08-19"
     }
   ]
 }
