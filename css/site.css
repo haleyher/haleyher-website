@@ -2033,3 +2033,15 @@ a.song:hover .song__title { color: #fff; }
   .doc-head__title { font-size: 32px; }
   .doc-embed { height: 62vh; min-height: 340px; }
 }
+
+/* ---- larger reading size for project write-ups --------------------------
+   Add writeup--read next to writeup on any other page to use it there too.
+   ---------------------------------------------------------------------- */
+
+.writeup--read .writeup__p { font-size: 15px; line-height: 1.7; }
+.writeup--read .writeup__head { font-size: 26px; }
+.doc-head__sub--read { font-size: 15px; }
+.doc-head__meta--read { font-size: 13px; line-height: 1.6; color: var(--muted-2); }
+.shot--fig { margin: 0; }
+.shot--fig img { height: auto; }
+.shot__note { font: 400 13px/1.6 var(--mono); color: var(--muted-3); padding-top: 9px; }

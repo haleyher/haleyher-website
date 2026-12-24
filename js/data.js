@@ -87,6 +87,8 @@ window.SITE = (function () {
   /* ---- selected work tiles --------------------------------------------- */
 
   const workCards = [
+    { t: "satbot", tag: "robotics · a third less spill", url: "satbot/", tilt: ".6deg",
+      thumb: "assets/satbot-thumb.jpg", thumbPos: "50% 45%" },
     { t: "disappearing third spaces", tag: "data essay · live site ↗", url: "https://haleyher.github.io/Disappearing-Third-Spaces/", tilt: "-1deg", live: true },
     { t: "architectural interpretability", tag: "resnet-50 vs vit · grad-cam", url: "architecture/", tilt: "-.5deg",
       thumb: "assets/architecture-thumb.jpg" },

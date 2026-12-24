@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>satbot: carrying food without spilling it · haley hernandez</title>
+<meta name="description" content="A simulated robot arm that carries scooped beans fast without spilling them. Trajectory optimization vs feedback control, for MIT 6.4210 Robotic Manipulation.">
+<meta name="theme-color" content="#f2efe6">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<div class="page">
+
+  <nav class="nav">
+    <a class="nav__brand" href="../">◉ rec — the mixtape site</a>
+    <div class="nav__links">
+      <a href="../tape/">tape</a>
+      <a href="../liner-notes/">liner notes</a>
+      <a href="../credits/">credits</a>
+    </div>
+  </nav>
+
+  <header class="doc-head">
+    <p class="doc-head__label">selected work · robotics</p>
+    <h1 class="doc-head__title">satbot</h1>
+    <p class="doc-head__sub doc-head__sub--read">a simulated robot arm that carries a scoop of beans to your bowl, fast, without dropping them everywhere</p>
+    <p class="doc-head__meta doc-head__meta--read">mit 6.4210 robotic manipulation · fall 2026 · python · mujoco · scipy</p>
+    <div class="doc-actions">
+      <a class="doc-btn" href="../assets/satbot-paper.pdf" target="_blank" rel="noopener">OPEN THE PAPER ↗</a>
+    </div>
+    <p class="doc-head__repo doc-head__meta--read">made with amrit singh and jacob mercado</p>
+  </header>
+
+  <div class="doc-wrap">
+    <figure class="shot shot--fig">
+      <span class="tape-strip" aria-hidden="true"></span>
+      <img src="../assets/satbot-carry.jpg" width="1600" height="696"
+           alt="Two simulated robot arms carrying the same scoop of beans from a pan to a bowl. The left one drops more beans along the way than the right one.">
+      <figcaption class="shot__note">same scoop, same 0.62 seconds. left: the scripted baseline spills 16 of 88 beans.
+        right: our optimizer spills 5. this is our most dramatic scoop of the 20, averages are below.</figcaption>
+    </figure>
+  </div>
+
+  <section class="writeup writeup--read">
+    <h2 class="chip-label">the short version</h2>
+
+    <div class="paper-note">
+      <span class="tape-strip" aria-hidden="true"></span>
+
+      <h3 class="writeup__head">the result</h3>
+      <p class="writeup__p"><b>About a third less spill in the same amount of time.</b> On the hardest
+        bowl position, our optimizer spilled 5.2% of the beans where the baseline spilled 8.2%,
+        averaged over 20 scoops. It was never worse on the other three, and it reached the bowl
+        3 to 9% sooner for the same amount of spill.</p>
+
+      <h3 class="writeup__head">the problem</h3>
+      <p class="writeup__p">A robot serving food has to be quick, but moving a loaded scoop quickly
+        is exactly what makes food fall out. We simulated a KUKA iiwa arm and compared two fixes:
+        a feedback controller that slows down when beans get near the edge, and an optimizer that
+        plans the whole motion ahead of time.</p>
+
+      <h3 class="writeup__head">my part</h3>
+      <p class="writeup__p">My main focus was the spill constraints for the optimizer. I worked out the
+        math for how beans leave the scoop, including how hard it can brake before they slide out,
+        and ran early simulations to see how different limits changed the motion. That showed me why
+        our optimizer was spilling, and I added seven constraints to fix it, like limits on forward
+        slide, sideways push and scoop rotation. I also helped run the final simulations and edit
+        our project video.</p>
+
+      <h3 class="writeup__head">what surprised us</h3>
+      <p class="writeup__p">Reacting didn't help. By the time a bean is near the edge, it's gone in
+        about 0.055 seconds, faster than the controller can slow the arm down. Planning around
+        friction from the start worked better than watching the food.</p>
+
+      <h3 class="writeup__head">the fine print</h3>
+      <p class="writeup__p">This is simulation only, with one food and one scoop shape, and the robot is
+        told where every bean is. The gains show up with joint speeds raised to 1.5 times the real
+        arm's limits. At real speeds there's very little spill left to fix.</p>
+    </div>
+  </section>
+
+  <div class="liner-link-wrap">
+    <a class="liner-link" href="../tape/#selected-work">← back to the tape</a>
+  </div>
+
+<footer class="footer">
+    <span>haley hernandez © 2026</span>
+    <span>flip the tape</span>
+    <a href="../tape/">⏮ back to the tape</a>
+  </footer>
+
+</div>
+
+</body>
+</html>

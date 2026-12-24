@@ -12,6 +12,7 @@ no dependencies — deploys straight to GitHub Pages.
 | `/architecture/` | `architecture/index.html`| The CV paper, embedded as a PDF                |
 | `/galaxies/`     | `galaxies/index.html`    | The ensemble-MLP report + Julia notebook       |
 | `/quantum-banking/` | `quantum-banking/index.html` | Science-writing piece on quantum + encryption |
+| `/satbot/`       | `satbot/index.html`      | The 6.4210 robotics project                    |
 | `/shpe/`         | `shpe/index.html`        | The SHPE MIT site rebuild + points database   |
 
 ## Layout
